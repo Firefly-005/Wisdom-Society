@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>签到实时大屏</title>
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 30px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        h1 { text-align: center; color: #333; }
+        .event-info { background: #f0f2f5; padding: 20px; border-radius: 12px; margin-bottom: 20px; }
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 30px;
+        }
+        .stat-card {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 12px;
+            flex: 1;
+            margin: 0 10px;
+        }
+        .stat-number {
+            font-size: 48px;
+            font-weight: bold;
+        }
+        .checkin-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        .checkin-item {
+            padding: 12px;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: center;
+        }
+        .checkin-item .avatar {
+            width: 40px;
+            height: 40px;
+            background: #667eea;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            margin-right: 15px;
+        }
+        .checkin-item .name { flex: 1; font-weight: bold; }
+        .checkin-item .time { color: #999; font-size: 12px; }
+        .status {
+            display: inline-block;
+            padding: 2px 8px;
+            background: #4caf50;
+            color: white;
+            border-radius: 20px;
+            font-size: 12px;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        input, button {
+            padding: 10px;
+            margin: 5px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+        }
+        button {
+            background: #667eea;
+            color: white;
+            cursor: pointer;
+            border: none;
+        }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🎪 签到实时大屏</h1>
+
+        <div id="loginSection">
+            <div class="input-group">
+                <input type="text" id="eventId" placeholder="活动ID">
+            </div>
+            <div class="input-group">
+                <input type="text" id="username" placeholder="用户名" value="zhangwei">
+                <input type="password" id="password" placeholder="密码" value="123456">
+            </div>
+            <button onclick="connect()">连接并登录</button>
+        </div>
+
+        <div id="dashboard" class="hidden">
+            <div class="event-info">
+                <h3 id="eventTitle">活动名称</h3>
+                <p id="eventIdDisplay">活动ID: -</p>
+            </div>
+
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="checkinCount">0</div>
+                    <div>已签到</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="maxCount">0</div>
+                    <div>总人数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="checkinRate">0%</div>
+                    <div>签到率</div>
+                </div>
+            </div>
+
+            <h3>📋 最新签到记录</h3>
+            <div id="checkinList" class="checkin-list">
+                <div style="text-align:center; color:#999;">等待签到...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let ws = null;
+        let token = null;
+        let API_BASE = 'http://localhost:8000/api/v1';
+
+        async function connect() {
+            const eventId = document.getElementById('eventId').value;
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            if (!eventId) {
+                alert('请输入活动ID');
+                return;
+            }
+
+            try {
+                const loginRes = await fetch(`${API_BASE}/auth/login`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                    body: `username=${username}&password=${password}`
+                });
+
+                if (loginRes.ok) {
+                    const data = await loginRes.json();
+                    token = data.access_token;
+
+                    const wsUrl = `ws://localhost:8000/api/v1/ws/checkin/${eventId}`;
+                    ws = new WebSocket(wsUrl);
+
+                    ws.onopen = () => {
+                        console.log('WebSocket 已连接');
+                        document.getElementById('loginSection').classList.add('hidden');
+                        document.getElementById('dashboard').classList.remove('hidden');
+                    };
+
+                    ws.onmessage = (event) => {
+                        const data = JSON.parse(event.data);
+                        handleMessage(data);
+                    };
+
+                    ws.onerror = (error) => {
+                        console.error('WebSocket 错误:', error);
+                    };
+                } else {
+                    alert('登录失败');
+                }
+            } catch (error) {
+                alert('连接失败: ' + error.message);
+            }
+        }
+
+        function handleMessage(data) {
+            if (data.type === 'init') {
+                document.getElementById('eventTitle').innerText = data.event_title;
+                document.getElementById('eventIdDisplay').innerText = `活动ID: ${data.event_id}`;
+                document.getElementById('checkinCount').innerText = data.total_checkins;
+                document.getElementById('maxCount').innerText = data.max_participants || '不限';
+                updateRate(data.total_checkins, data.max_participants);
+            }
+
+            if (data.type === 'new_checkin') {
+                const currentCount = parseInt(document.getElementById('checkinCount').innerText);
+                const newCount = currentCount + 1;
+                document.getElementById('checkinCount').innerText = newCount;
+                updateRate(newCount, parseInt(document.getElementById('maxCount').innerText));
+
+                const list = document.getElementById('checkinList');
+                const item = document.createElement('div');
+                item.className = 'checkin-item';
+                item.innerHTML = `
+                    <div class="avatar">${(data.user_name || '用户').charAt(0)}</div>
+                    <div class="name">${data.user_name || '用户'}</div>
+                    <div class="time">${new Date().toLocaleTimeString()}</div>
+                    <div><span class="status">已签到</span></div>
+                `;
+                list.insertBefore(item, list.firstChild);
+
+                while (list.children.length > 20) {
+                    list.removeChild(list.lastChild);
+                }
+            }
+        }
+
+        function updateRate(checkin, max) {
+            if (max && max > 0) {
+                const rate = Math.round((checkin / max) * 100);
+                document.getElementById('checkinRate').innerText = rate + '%';
+            }
+        }
+    </script>
+</body>
+</html>
