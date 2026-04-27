@@ -7,8 +7,8 @@ class Settings(BaseSettings):
     DB_HOST: str = "localhost"
     DB_PORT: int = 3306
     DB_USER: str = "root"
-    DB_PASSWORD: str = "123456"
-    DB_NAME: str = "sns_list"
+    DB_PASSWORD: str = "022731"
+    DB_NAME: str = "club_management"
 
     # JWT配置
     SECRET_KEY: str = "sns_list_secret_key_change_this_in_production_2024"

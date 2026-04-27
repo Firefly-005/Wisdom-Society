@@ -1,0 +1,394 @@
+/* ========== 认证页面全局样式 ========== */
+.auth-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-container::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: radial-gradient(
+    circle at 30% 50%,
+    rgba(255, 255, 255, 0.1) 0%,
+    transparent 50%
+  );
+  animation: bgShift 15s ease-in-out infinite alternate;
+}
+
+@keyframes bgShift {
+  0% {
+    transform: translate(0, 0);
+  }
+  100% {
+    transform: translate(-10%, -10%);
+  }
+}
+
+.auth-wrapper {
+  display: flex;
+  width: 100%;
+  max-width: 1000px;
+  min-height: 600px;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(20px);
+  border-radius: 24px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+/* ========== 左侧插画区域 ========== */
+.auth-illustration {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  padding: 48px;
+  position: relative;
+  min-height: 500px;
+}
+
+.illustration-content {
+  text-align: center;
+  position: relative;
+  z-index: 1;
+}
+
+.illustration-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  overflow: hidden;
+}
+
+.floating-shape {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.15;
+  animation: float 6s ease-in-out infinite;
+}
+
+.shape-1 {
+  width: 200px;
+  height: 200px;
+  background: #fff;
+  top: -50px;
+  right: -50px;
+  animation-delay: 0s;
+}
+
+.shape-2 {
+  width: 150px;
+  height: 150px;
+  background: #fff;
+  bottom: -30px;
+  left: -30px;
+  animation-delay: 2s;
+}
+
+.shape-3 {
+  width: 100px;
+  height: 100px;
+  background: #fff;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  animation-delay: 4s;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-20px) scale(1.05);
+  }
+}
+
+.illustration-text {
+  position: relative;
+  z-index: 2;
+}
+
+.illustration-title {
+  color: #fff !important;
+  font-size: 32px !important;
+  font-weight: 700 !important;
+  margin-bottom: 12px !important;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.illustration-subtitle {
+  color: rgba(255, 255, 255, 0.9) !important;
+  font-size: 16px !important;
+  display: block;
+  margin-bottom: 40px;
+}
+
+.feature-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  text-align: left;
+  max-width: 280px;
+  margin: 0 auto;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 15px;
+  padding: 10px 16px;
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 12px;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s ease;
+}
+
+.feature-item:hover {
+  background: rgba(255, 255, 255, 0.2);
+  transform: translateX(5px);
+}
+
+.feature-icon {
+  font-size: 22px;
+  line-height: 1;
+}
+
+/* ========== 右侧表单区域 ========== */
+.auth-form-section {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 48px;
+  background: #fff;
+}
+
+.auth-form-container {
+  width: 100%;
+  max-width: 380px;
+}
+
+.auth-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.auth-title {
+  margin-bottom: 8px !important;
+  color: #1a1a2e !important;
+  font-weight: 700 !important;
+}
+
+.auth-subtitle {
+  font-size: 14px !important;
+}
+
+.auth-form {
+  width: 100%;
+}
+
+.auth-input {
+  height: 48px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #e8e8e8 !important;
+  padding-left: 16px !important;
+  font-size: 14px !important;
+  transition: all 0.3s ease !important;
+}
+
+.auth-input:hover {
+  border-color: #667eea !important;
+}
+
+.auth-input:focus,
+.auth-input-focused {
+  border-color: #667eea !important;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.15) !important;
+}
+
+.auth-input .anticon {
+  color: #999;
+  font-size: 16px;
+}
+
+.auth-select {
+  width: 100%;
+}
+
+.auth-select .ant-select-selector {
+  height: 48px !important;
+  border-radius: 12px !important;
+  border: 1.5px solid #e8e8e8 !important;
+  padding: 0 16px !important;
+  display: flex;
+  align-items: center;
+}
+
+.auth-select .ant-select-selection-placeholder,
+.auth-select .ant-select-selection-item {
+  line-height: 48px !important;
+}
+
+.auth-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-top: -8px;
+}
+
+.remember-checkbox {
+  font-size: 13px;
+  color: #666;
+}
+
+.forgot-link {
+  font-size: 13px;
+  color: #667eea;
+}
+
+.forgot-link:hover {
+  color: #764ba2;
+}
+
+.login-button {
+  height: 48px !important;
+  border-radius: 12px !important;
+  font-size: 16px !important;
+  font-weight: 600 !important;
+  border: none !important;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4) !important;
+  transition: all 0.3s ease !important;
+}
+
+.login-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5) !important;
+}
+
+.login-button:active {
+  transform: translateY(0);
+}
+
+.auth-footer {
+  text-align: center;
+  margin-top: 16px;
+}
+
+.register-link {
+  color: #667eea;
+  font-weight: 600;
+  margin-left: 4px;
+}
+
+.register-link:hover {
+  color: #764ba2;
+}
+
+.auth-divider {
+  margin: 24px 0 16px !important;
+}
+
+.social-login {
+  display: flex;
+  gap: 12px;
+}
+
+.social-btn {
+  flex: 1;
+  height: 44px !important;
+  border-radius: 12px !important;
+  font-size: 14px !important;
+  border: 1.5px solid #e8e8e8 !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.3s ease !important;
+}
+
+.social-btn:hover {
+  border-color: #667eea !important;
+  color: #667eea !important;
+}
+
+.wechat-btn .anticon {
+  color: #07c160;
+  font-size: 18px;
+}
+
+.qq-btn .anticon {
+  color: #12b7f5;
+  font-size: 18px;
+}
+
+/* ========== 响应式设计 ========== */
+@media (max-width: 768px) {
+  .auth-container {
+    padding: 0;
+    background: #fff;
+  }
+
+  .auth-wrapper {
+    flex-direction: column;
+    border-radius: 0;
+    min-height: 100vh;
+    box-shadow: none;
+    background: #fff;
+  }
+
+  .auth-illustration {
+    display: none;
+  }
+
+  .auth-form-section {
+    padding: 32px 24px;
+    min-height: 100vh;
+    align-items: flex-start;
+  }
+
+  .auth-form-container {
+    max-width: 100%;
+  }
+
+  .auth-header {
+    margin-bottom: 24px;
+  }
+
+  .auth-title {
+    font-size: 24px !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .auth-form-section {
+    padding: 24px 16px;
+  }
+
+  .auth-input {
+    height: 44px !important;
+  }
+
+  .login-button {
+    height: 44px !important;
+  }
+}

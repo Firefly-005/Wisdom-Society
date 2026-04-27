@@ -1,0 +1,236 @@
+.club-detail-container {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.club-detail-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.back-btn {
+  margin-bottom: 16px;
+  color: #666;
+  font-size: 14px;
+}
+
+/* 封面区域 */
+.club-cover-section {
+  position: relative;
+  border-radius: 16px;
+  overflow: hidden;
+  margin-bottom: 20px;
+  min-height: 200px;
+}
+
+.club-cover-bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  opacity: 0.9;
+}
+
+.club-cover-content {
+  position: relative;
+  padding: 40px 32px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  z-index: 1;
+}
+
+.club-detail-avatar {
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  flex-shrink: 0;
+}
+
+.club-detail-info {
+  flex: 1;
+}
+
+.club-detail-name {
+  color: #fff !important;
+  margin: 0 0 8px !important;
+}
+
+/* 社长操作按钮 */
+.president-actions {
+  margin-bottom: 20px;
+  padding: 16px 20px;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+}
+
+.president-actions .ant-btn {
+  border-radius: 8px;
+}
+
+/* 评分面板 */
+.score-panel {
+  border-radius: 12px;
+  margin-bottom: 20px;
+  border: 1px solid #f0f0f0;
+}
+
+.score-panel .ant-card-body {
+  padding: 24px;
+}
+
+.score-main {
+  text-align: center;
+  border-right: 1px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-circle {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.score-number {
+  font-size: 48px !important;
+  font-weight: 700;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  line-height: 1;
+}
+
+.score-label {
+  font-size: 12px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.score-level-tag {
+  margin-top: 4px;
+  font-size: 14px;
+  padding: 2px 12px;
+  border-radius: 8px;
+}
+
+.score-stars {
+  margin-top: 4px;
+}
+
+/* 雷达图 */
+.radar-wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 8px 0;
+}
+
+.radar-chart {
+  display: block;
+}
+
+/* 评分详情列表 */
+.score-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 8px 0;
+}
+
+.score-detail-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.score-detail-item .ant-progress {
+  flex: 1;
+  margin: 0;
+}
+
+/* Tab内容 */
+.detail-tabs-card {
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
+}
+
+.tab-content {
+  min-height: 200px;
+  padding: 8px 0;
+}
+
+.activity-item {
+  padding: 16px !important;
+  border-radius: 8px;
+  transition: background 0.3s;
+}
+
+.activity-item:hover {
+  background: #fafafa;
+}
+
+.signup-progress {
+  margin-top: 4px;
+  max-width: 200px;
+}
+
+/* 深色主题 */
+[data-theme='dark'] .president-actions {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+[data-theme='dark'] .score-panel,
+[data-theme='dark'] .detail-tabs-card {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+[data-theme='dark'] .score-main {
+  border-right-color: #303030;
+}
+
+[data-theme='dark'] .activity-item:hover {
+  background: #262626;
+}
+
+[data-theme='dark'] .radar-chart polygon[stroke="#f0f0f0"],
+[data-theme='dark'] .radar-chart line[stroke="#f0f0f0"] {
+  stroke: #303030;
+}
+
+[data-theme='dark'] .radar-chart text {
+  fill: #999;
+}
+
+/* 响应式 */
+@media (max-width: 576px) {
+  .club-detail-container {
+    padding: 16px;
+  }
+
+  .club-cover-content {
+    flex-direction: column;
+    text-align: center;
+    padding: 24px 16px;
+  }
+
+  .score-main {
+    border-right: none;
+    border-bottom: 1px solid #f0f0f0;
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+  }
+
+  [data-theme='dark'] .score-main {
+    border-bottom-color: #303030;
+  }
+}

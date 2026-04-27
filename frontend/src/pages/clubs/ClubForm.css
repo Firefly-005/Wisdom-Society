@@ -1,0 +1,90 @@
+.club-form-container {
+  max-width: 700px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.club-form-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.club-form-card {
+  border-radius: 12px;
+  border: 1px solid #f0f0f0;
+}
+
+.club-form-card .ant-card-body {
+  padding: 32px;
+}
+
+.club-form .ant-form-item {
+  margin-bottom: 20px;
+}
+
+.club-form .ant-input,
+.club-form .ant-select-selector {
+  border-radius: 8px;
+  padding: 6px 12px;
+}
+
+.club-form .ant-input-affix-wrapper {
+  border-radius: 8px;
+}
+
+.form-actions {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.submit-btn {
+  border-radius: 8px;
+  height: 40px;
+  padding: 0 24px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-btn:hover {
+  opacity: 0.9;
+}
+
+/* 深色主题 */
+[data-theme='dark'] .club-form-card {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+[data-theme='dark'] .club-form .ant-input,
+[data-theme='dark'] .club-form .ant-select-selector {
+  background: #141414;
+  border-color: #303030;
+  color: #fff;
+}
+
+/* 响应式 */
+@media (max-width: 576px) {
+  .club-form-container {
+    padding: 16px;
+  }
+
+  .club-form-card .ant-card-body {
+    padding: 20px 16px;
+  }
+
+  .form-actions {
+    flex-direction: column;
+  }
+
+  .form-actions .ant-space {
+    width: 100%;
+  }
+
+  .form-actions .ant-btn {
+    flex: 1;
+  }
+}

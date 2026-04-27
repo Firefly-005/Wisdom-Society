@@ -1,0 +1,253 @@
+.event-checkin-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.checkin-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+/* 活动信息卡片 */
+.event-info-card {
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #f0f0f0;
+  overflow: hidden;
+  background: linear-gradient(135deg, #667eea08 0%, #764ba208 100%);
+}
+
+.event-info-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.event-info-left {
+  flex: 1;
+}
+
+/* 签到Tab卡片 */
+.checkin-tabs-card {
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #f0f0f0;
+}
+
+.checkin-tabs-card .ant-tabs-nav {
+  margin-bottom: 0;
+  padding: 0 16px;
+}
+
+.checkin-tabs-card .ant-tabs-content-holder {
+  padding: 24px;
+}
+
+/* 二维码签到 */
+.qrcode-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+}
+
+.qrcode-wrapper {
+  background: #fff;
+  padding: 20px;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+  position: relative;
+}
+
+.qrcode-canvas {
+  display: block;
+}
+
+.qrcode-placeholder {
+  width: 220px;
+  height: 220px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  background: #fafafa;
+  border-radius: 12px;
+}
+
+.qrcode-info {
+  text-align: center;
+}
+
+.qrcode-actions {
+  margin-top: 8px;
+}
+
+.checkin-btn {
+  border-radius: 8px;
+  height: 44px;
+  padding: 0 28px;
+  font-weight: 500;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.checkin-btn:hover {
+  opacity: 0.9;
+}
+
+/* 签到码签到 */
+.code-checkin-section {
+  max-width: 400px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.code-input-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.code-input {
+  text-align: center;
+  font-size: 24px !important;
+  letter-spacing: 8px;
+  font-weight: 600;
+  height: 56px;
+  border-radius: 12px;
+}
+
+.code-input input {
+  text-align: center;
+  font-size: 24px !important;
+  letter-spacing: 8px;
+}
+
+.code-tips {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  margin-top: 16px;
+  flex-wrap: wrap;
+}
+
+.code-tips .ant-typography {
+  font-size: 12px;
+}
+
+/* 实时签到动态 */
+.realtime-card {
+  border-radius: 16px;
+  margin-bottom: 20px;
+  border: 1px solid #f0f0f0;
+}
+
+.realtime-list {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.realtime-item {
+  padding: 8px 0 !important;
+  transition: background 0.3s;
+}
+
+.realtime-item.latest {
+  background: linear-gradient(135deg, #667eea08 0%, #764ba208 100%);
+  border-radius: 8px;
+  padding: 8px 12px !important;
+}
+
+.realtime-item:not(:last-child) {
+  border-bottom: 1px solid #f5f5f5;
+}
+
+/* 我的签到 */
+.my-checkin-card {
+  border-radius: 16px;
+  border: 1px solid #f0f0f0;
+}
+
+/* 彩带效果 */
+.confetti-effect {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  pointer-events: none;
+  z-index: 1000;
+  background: radial-gradient(circle at 50% 50%, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+  animation: confetti-burst 3s ease-out forwards;
+}
+
+@keyframes confetti-burst {
+  0% {
+    opacity: 1;
+    transform: scale(0.5);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+/* 深色主题 */
+[data-theme='dark'] .event-info-card,
+[data-theme='dark'] .checkin-tabs-card,
+[data-theme='dark'] .realtime-card,
+[data-theme='dark'] .my-checkin-card {
+  background: #1f1f1f;
+  border-color: #303030;
+}
+
+[data-theme='dark'] .qrcode-wrapper {
+  background: #141414;
+}
+
+[data-theme='dark'] .qrcode-placeholder {
+  background: #262626;
+}
+
+[data-theme='dark'] .realtime-item:not(:last-child) {
+  border-bottom-color: #303030;
+}
+
+/* 响应式 */
+@media (max-width: 576px) {
+  .event-checkin-container {
+    padding: 16px;
+  }
+
+  .event-info-header {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .qrcode-wrapper {
+    padding: 12px;
+  }
+
+  .qrcode-wrapper canvas {
+    width: 180px !important;
+    height: 180px !important;
+  }
+
+  .code-input {
+    font-size: 20px !important;
+    height: 48px;
+  }
+
+  .code-input input {
+    font-size: 20px !important;
+  }
+}

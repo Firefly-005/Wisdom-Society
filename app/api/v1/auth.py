@@ -29,6 +29,7 @@ class UserResponse(BaseModel):
 
 @router.post("/register", response_model=UserResponse)
 def register(user_data: UserCreate, db: Session = Depends(get_db)):
+    # 检查用户名或邮箱是否已存在
     existing = db.query(User).filter(
         (User.username == user_data.username) | (User.email == user_data.email)
     ).first()

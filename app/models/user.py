@@ -1,4 +1,4 @@
-from sqlalchemy import Column, String, Boolean, Enum
+from sqlalchemy import Column, String, Boolean
 from app.models.base import BaseModel
 
 
@@ -10,5 +10,5 @@ class User(BaseModel):
     hashed_password = Column(String(200), nullable=False)
     full_name = Column(String(50), nullable=False)
     avatar = Column(String(500), default="")
-    role = Column(Enum("student", "teacher", "admin"), default="student")
+    role = Column(String(20), default="student")
     is_active = Column(Boolean, default=True)
